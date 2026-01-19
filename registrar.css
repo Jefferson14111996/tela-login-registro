@@ -1,0 +1,184 @@
+/* --- IMPORTAÇÃO DE FONTES EXTERNAS --- */
+/* Importa a fonte Poppins com pesos que variam do leve (300) ao negrito (700) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- VARIÁVEIS GLOBAIS (:ROOT) --- */
+:root {
+    /* Gradiente dourado de 4 cores para o título e o botão */
+    --gold-gradient: linear-gradient(90deg, #FFCC00 0%, #D4AF37 50%, #B8860B 75%, #996515 100%);
+    /* Gradiente cinza metálico para os nomes dos campos (labels) */
+    --gray-label-gradient: linear-gradient(90deg, #FFFFFF 0%, #999999 100%);
+    --primary-gold: #FFCC00;
+    --glass-bg: rgba(0, 0, 0, 0.3); /* Efeito de transparência no fundo (Glassmorphism) */
+}
+
+/* --- RESET DE ESTILOS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding e bordas não alterem o tamanho total do elemento */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- ESTILIZAÇÃO DO CORPO (BODY) --- */
+body {
+    display: flex;
+    justify-content: center; /* Centraliza o container horizontalmente */
+    align-items: center;    /* Centraliza o container verticalmente */
+    min-height: 100vh;      /* Ocupa 100% da altura da tela */
+    /* Aplica um fundo escurecido sobre a imagem de background para dar contraste */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('background-login-fin.png') no-repeat center center fixed;
+    background-size: cover; /* Faz com que a imagem cubra toda a tela */
+}
+
+/* --- CONTAINER PRINCIPAL (TELA DE REGISTRO) --- */
+.register-container {
+    display: flex;
+    width: 950px;
+    height: 550px;
+    background: var(--glass-bg);
+    border: 2px solid var(--primary-gold);
+    border-radius: 60px; /* Bordas arredondadas conforme a imagem enviada */
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.2); /* Sombra externa suave em dourado */
+    overflow: hidden; /* Corta o conteúdo que sair das bordas arredondadas */
+    position: relative;
+}
+
+/* --- SEÇÃO DA LOGO (ESQUERDA) --- */
+.logo-section-register {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+}
+
+.logo-section-register img {
+    width: 80%;
+    max-width: 280px;
+}
+
+/* Divisor vertical branco transparente separando a logo do formulário */
+.logo-section-register::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- SEÇÃO DO FORMULÁRIO (DIREITA) --- */
+.form-section-register {
+    width: 60%;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título estilizado com gradiente de texto */
+.welcome-text-register {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 25px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text; /* Faz o gradiente aparecer apenas nas letras */
+    -webkit-text-fill-color: transparent; /* Deixa o fundo do texto transparente para mostrar o gradiente */
+    background-clip: text;
+}
+
+/* --- ESTRUTURA DOS CAMPOS --- */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Espaçamento entre os campos de entrada */
+}
+
+/* Configura campos para ficarem lado a lado (E-mail e Senha) */
+.input-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    align-items: flex-end; /* Mantém os inputs alinhados pela base caso as labels variem */
+}
+
+.input-group {
+    flex: 1; /* Faz as caixas de texto dividirem o espaço da linha igualmente */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ajuste para o Nome do Usuário: ocupa apenas 50% da largura, alinhando com os campos abaixo */
+.name-row {
+    justify-content: flex-start;
+}
+
+.name-row .input-group {
+    flex: 0 0 calc(50% - 10px);
+}
+
+/* LABELS (NOMES DOS CAMPOS): Aumentadas e com gradiente cinza metálico */
+.register-form label {
+    display: table; /* Ajuda a conter o efeito de gradiente sem bugs de renderização */
+    background: var(--gray-label-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 0.95em; /* Tamanho ajustado para maior visibilidade */
+    font-weight: 600;
+    margin-bottom: 6px;
+    white-space: nowrap; /* Impede que o texto da etiqueta quebre linha */
+}
+
+/* INPUTS (CAIXAS DE TEXTO) */
+.register-form input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 0.9em;
+    height: 40px; /* Altura fixa para manter o alinhamento horizontal perfeito */
+}
+
+/* GRUPO DE SENHA (ÍCONE DE OLHO) */
+.password-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Ícone de alternar visibilidade da senha */
+.togglePassword {
+    position: absolute;
+    right: 12px;
+    color: #666;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+/* --- BOTÃO REGISTRAR --- */
+.register-submit-button {
+    width: 80%;
+    align-self: center; /* Centraliza o botão dentro da coluna do formulário */
+    background: var(--gold-gradient);
+    color: #222; /* Cor de texto escura para contraste com o dourado */
+    padding: 14px;
+    border: none;
+    border-radius: 30px; /* Botão em formato de pílula */
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: transform 0.2s; /* Transição suave para o efeito de hover */
+}
+
+/* Efeito ao passar o mouse: aumenta levemente o botão */
+.register-submit-button:hover {
+    transform: scale(1.02);
+}

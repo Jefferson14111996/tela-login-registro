@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Faz a página se adaptar ao tamanho da tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título que aparece na aba do navegador -->
+    <title>Registro - Seja bem-vindo futuro Investidor!</title>
+    
+    <!-- Arquivo de estilos específico da página de registro -->
+    <link rel="stylesheet" href="registrar.css"> 
+    
+    <!-- Biblioteca de ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Container principal da página -->
+    <div class="register-container">
+
+        <!-- Seção que exibe a logo -->
+        <div class="logo-section-register">
+            <img src="Logotipo.svg" alt="Logo da Empresa" class="logo">
+        </div>
+
+        <!-- Seção do formulário de registro -->
+        <div class="form-section-register">
+
+            <!-- Título de boas-vindas -->
+            <h2 class="welcome-text-register">Seja bem-vindo futuro Investidor!</h2>
+
+            <!-- Formulário de criação de conta -->
+            <form action="#" method="POST" class="register-form">
+                
+                <!-- Campo para inserir o nome do usuário -->
+                <label for="username">Nome do Usuário:</label>
+                <input type="text" id="username" name="username" required>
+
+                <!-- Linha com e-mail e confirmação de e-mail -->
+                <div class="input-row">
+
+                    <!-- Campo de e-mail -->
+                    <div class="input-group-half">
+                        <label for="email-reg">E-mail:</label>
+                        <input type="email" id="email-reg" name="email" required>
+                    </div>
+
+                    <!-- Campo de confirmação do e-mail -->
+                    <div class="input-group-half">
+                        <label for="confirm-email">Confirmar E-mail:</label>
+                        <input type="email" id="confirm-email" name="confirm-email" required>
+                    </div>
+                </div>
+
+                <!-- Linha com senha e confirmação da senha -->
+                <div class="input-row">
+
+                    <!-- Campo de senha -->
+                    <div class="input-group-half">
+                        <label for="password-reg">Senha:</label>
+
+                        <!-- Grupo contendo senha + botão de visualização -->
+                        <div class="password-input-group">
+                            <input type="password" id="password-reg" name="password" required>
+
+                            <!-- Ícone que ativa mostrar/ocultar senha (controlado via JS) -->
+                            <i class="fas fa-eye togglePassword" data-target="password-reg"></i>
+                        </div>
+                    </div>
+
+                    <!-- Campo de confirmação da senha -->
+                    <div class="input-group-half">
+                        <label for="confirm-password">Confirmar Senha:</label>
+
+                        <div class="password-input-group">
+                            <input type="password" id="confirm-password" name="confirm-password" required>
+                            <i class="fas fa-eye togglePassword" data-target="confirm-password"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão para enviar o formulário de registro -->
+                <button type="submit" class="register-submit-button">Registrar</button>
+
+            </form>
+        </div>
+    </div>
+    
+    <!-- Arquivo JavaScript que controla funcionalidades como mostrar/ocultar senha -->
+    <script src="registrar.js"></script>
+</body>
+</html>

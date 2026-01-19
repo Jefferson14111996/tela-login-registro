@@ -1,0 +1,267 @@
+/* --- CONFIGURAÇÕES DE FONTE --- */
+/* Importa a fonte 'Poppins' do Google Fonts para garantir uma tipografia moderna e legível */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- VARIÁVEIS DE ESTILO (THEME) --- */
+/* Definição de tokens de design para facilitar a manutenção e garantir consistência visual */
+:root {
+    --primary-color: #DFCC00;      /* Dourado principal da identidade visual */
+    --secondary-color: #333333;    /* Cinza escuro para elementos secundários */
+    --card-background: rgba(0, 0, 0, 0.2); /* Fundo translúcido (efeito glassmorphism) */
+    --text-color: #ffffff;         /* Cor principal para textos sobre fundos escuros */
+    --text-light-gray: #aaaaaa;    /* Cor para textos auxiliares ou menos destacados */
+    --input-background: #ffffff;   /* Cor de fundo sólida para os campos de digitação */
+    --button-hover: #B88600;       /* Tom de dourado mais intenso para feedback de interação */
+    --border-color: #DFCC00;       /* Cor das bordas principais */
+    --transition: all 0.3s ease;   /* Transição suave padrão para efeitos de hover e foco */
+}
+
+/* --- RESET GLOBAL --- */
+/* Normalização para garantir que o layout se comporte da mesma forma em diferentes navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;       /* Inclui padding e border no cálculo da largura/altura total */
+    font-family: 'Poppins', sans-serif; /* Aplica a fonte Poppins em todo o projeto */
+}
+
+/* --- ESTILIZAÇÃO DO BODY --- */
+/* Configura o plano de fundo e centraliza o card de login na tela */
+body {
+    display: flex;
+    justify-content: center;      /* Centraliza horizontalmente */
+    align-items: center;          /* Centraliza verticalmente */
+    min-height: 100vh;            /* Garante altura total da janela visual */
+    /* Camada de gradiente escuro sobre a imagem de fundo para contraste */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('background-login-fin.png') no-repeat center center fixed;
+    background-size: cover;       /* Preenche toda a área disponível com a imagem */
+    color: var(--text-color);
+    padding: 20px;
+}
+
+/* --- CONTAINER DE LOGIN --- */
+/* Moldura principal que agrupa as seções de logo e formulário */
+.login-container {
+    display: flex;                /* Layout em colunas (lado a lado) */
+    width: 900px;
+    max-width: 100%;
+    min-height: 500px;
+    background-color: var(--card-background);
+    border-radius: 25px;
+    border: 3px solid var(--border-color);
+    box-shadow: 0 0 40px rgba(223, 204, 0, 0.5); /* Glow dourado ao redor do card */
+    overflow: hidden;             /* Mantém o conteúdo dentro das bordas arredondadas */
+}
+
+/* --- ELEMENTOS DE LOGO --- */
+.logo {
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* --- CAMPO DE SENHA --- */
+/* Gerenciamento do posicionamento do ícone de visibilidade (olho) */
+.password-input-group {
+    position: relative;           /* Referência para o posicionamento absoluto do ícone */
+}
+
+.password-input-group input {
+    padding-right: 45px !important; /* Evita que o texto da senha fique sob o ícone */
+}
+
+/* Ícone de alternar visibilidade da senha */
+#togglePassword {
+    position: absolute;
+    top: 50%;                     /* Alinha ao centro vertical do grupo */
+    right: 15px;                  /* Distância da borda direita do input */
+    transform: translateY(-85%);  /* Ajuste fino de centralização vertical */
+    cursor: pointer;
+    color: #000000;               /* Cor alterada para preto conforme solicitado */
+    transition: var(--transition);
+}
+
+/* --- SEÇÃO ESQUERDA (INFORMAÇÕES) --- */
+/* Área dedicada à logo e convite para novos usuários */
+.logo-section {
+    width: 40%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-right: 1px solid rgba(255, 255, 255, 0.2); /* Divisória vertical sutil */
+}
+
+.register-info {
+    text-align: left;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.first-access {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.register-description {
+    color: #e0e0e0; 
+    font-size: 0.85em;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    display: block;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Botão de registro (estilo fantasma/contraste) */
+.register-button {
+    background-color: #ffffff;
+    color: #000000; 
+    border: none;
+    padding: 10px 25px;
+    min-width: 160px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.register-button:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);  /* Leve elevação ao passar o mouse */
+}
+
+/* --- SEÇÃO DIREITA (FORMULÁRIO) --- */
+/* Área funcional onde o usuário insere as credenciais */
+.form-section {
+    width: 60%;
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título com efeito gradiente no texto */
+.welcome-text {
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #DFCC00, #B88600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 400;
+    font-size: 0.9em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo padrão para todos os inputs de texto */
+.login-form input[type="email"],
+.login-form input[type="password"],
+.login-form input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid transparent; 
+    border-radius: 8px;
+    background-color: var(--input-background);
+    color: #000000;
+    font-size: 1em;
+    outline: none;
+    transition: var(--transition);
+}
+
+/* Feedback visual de foco nos inputs */
+.login-form input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(223, 204, 0, 0.3);
+}
+
+/* Botão de ação principal (Login) */
+.login-button {
+    width: 100%;
+    background: linear-gradient(135deg, #DFCC00, #B88600);
+    color: #ffffff; 
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: var(--transition);
+}
+
+.login-button:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 5px 15px rgba(223, 204, 0, 0.4);
+}
+
+/* --- OPÇÕES ADICIONAIS --- */
+/* Links de recuperação e checkbox de persistência */
+.extra-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 0.85em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.remember-me input {
+    margin-right: 8px;
+    accent-color: var(--primary-color); /* Personaliza a cor do checkbox */
+}
+
+.forgot-password {
+    color: #ffffff;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.forgot-password:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* --- REGRAS DE RESPONSIVIDADE --- */
+/* Ajusta o layout para dispositivos móveis e telas pequenas */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;   /* Empilha as seções verticalmente */
+        height: auto;
+    }
+
+    .logo-section {
+        width: 100%;
+        padding: 40px 30px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        align-items: center;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 40px 30px;
+        text-align: center;
+    }
+}

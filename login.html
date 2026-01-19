@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Define que o site deve se adaptar ao tamanho da tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>Bem-vindo Investidor - Login</title>
+
+    <!-- Arquivo CSS principal do projeto -->
+    <link rel="stylesheet" href="login.css">
+
+    <!-- Importa biblioteca de ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Container principal que envolve todo o layout de login -->
+    <div class="login-container">
+
+        <!-- Seção da logo + informações de registro -->
+        <div class="logo-section">
+
+            <!-- Logo da empresa -->
+            <img src="Logotipo.svg" alt="Logo da Empresa" class="logo">
+
+            <!-- Informações sobre primeiro acesso e registro -->
+            <div class="register-info">
+                <p class="first-access">Primeiro Acesso?</p>
+                <p class="register-description">Clique aqui e ative a sua conta de Usuário!</p>
+
+                <!-- Botão que leva à página de registro -->
+                <a href="registrar.html" class="register-button-link">
+                    <button class="register-button">Registre Agora</button>
+                </a>
+            </div>
+        </div>
+
+        <!-- Seção do formulário de login -->
+        <div class="form-section">
+            <h2 class="welcome-text">Bem-vindo Investidor!</h2>
+
+            <!-- Formulário de login (POST normalmente enviado ao servidor) -->
+            <form action="#" method="POST" class="login-form">
+
+                <!-- Campo de e-mail -->
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <!-- Campo de senha -->
+                <label for="password">Senha:</label>
+                <div class="password-input-group">
+                    <!-- Input de senha -->
+                    <input type="password" id="password" name="password" required>
+
+                    <!-- Ícone para mostrar/ocultar senha (controlado pelo JS) -->
+                    <i class="fas fa-eye" id="togglePassword"></i>
+                </div>
+
+                <!-- Botão principal do formulário -->
+                <button type="submit" class="login-button">Entrar</button>
+
+                <!-- Opções adicionais abaixo do login -->
+                <div class="extra-options">
+
+                    <!-- Checkbox "Lembrar senha" -->
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Lembrar a senha</label>
+                    </div>
+
+                    <!-- Link para recuperação de senha -->
+                    <a href="#" class="forgot-password">Esqueci a minha senha.</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Arquivo JavaScript (por exemplo, para mostrar/ocultar senha) -->
+    <script src="login.js"></script>
+</body>
+</html>
